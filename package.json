@@ -6,10 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "clean": "rm -rf node_modules .next pnpm-lock.yaml",
+    "fresh-install": "pnpm clean && pnpm install",
+    "vercel-build": "pnpm install @swc/helpers@0.5.3 && pnpm build",
+    "db:dev": "brew services start mongodb-community",
+    "db:stop": "brew services stop mongodb-community",
+    "dev:local": "pnpm db:dev && pnpm dev"
   },
   "dependencies": {
-    "@clerk/nextjs": "^5.7.5",
+    "@clerk/nextjs": "^6.32.2",
     "@hookform/resolvers": "^3.9.0",
     "@next/swc-wasm-nodejs": "13.5.1",
     "@radix-ui/react-accordion": "^1.2.0",

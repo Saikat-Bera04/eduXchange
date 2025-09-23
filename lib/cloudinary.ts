@@ -1,10 +1,16 @@
 import { v2 as cloudinary } from 'cloudinary';
 
 // Configuration
+if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 
+    !process.env.CLOUDINARY_API_KEY || 
+    !process.env.CLOUDINARY_API_SECRET) {
+    throw new Error('Cloudinary environment variables are not set');
+}
+
 cloudinary.config({ 
-    cloud_name: 'duim31eyq', 
-    api_key: '715767834879593', 
-    api_secret: 'ituySwvhzUl_6joF-bXTB413LIQ'
+    cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 export interface CloudinaryUploadResult {
